@@ -62,3 +62,13 @@ class TestCollectOnlyPytestModules(BasePytestTester):
         assert len(pytest_main_calls) == 1
         # ``fruit_basket(apple)`` is a fixture using a fixture, not a shadowed name.
         self.verify_messages(0, msg_id="redefined-outer-name")
+
+    def test_pytest_plugins_only(self, pytest_main_calls):
+        self.run_linter(enable_plugin=True)
+
+        assert len(pytest_main_calls) == 1
+
+    def test_holds_test_class(self, pytest_main_calls):
+        self.run_linter(enable_plugin=True)
+
+        assert len(pytest_main_calls) == 1
